@@ -583,6 +583,9 @@ wakeup(void *chan)
       // If the process is waiting for wakeups on this channel,
       // signal that the wakeup happened by clearing p->chan.
       p->chan = 0;
+      if (p->state == SLEEPING) {
+        p->state = RUNNABLE;
+      }
     }
     release(&p->lock);
   }
